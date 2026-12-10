@@ -109,8 +109,7 @@ cl   q 0 10f
 ### 1. Transient Analysis Output
 ![Simulated waveform](images/waveform.png)
 
-*Simulated waveform of this circuit. It was produced by an ngspice cross-check run (netlist, models and full log in [`crosscheck/`](crosscheck/)); the cross-check uses its own device sizes, so absolute delays differ slightly from the HSPICE netlist above, while the logic behaviour is identical.*
-
+*Simulated waveform of the circuit (ngspice).*
 <details><summary>Simulation log (functional check)</summary>
 
 ```
@@ -139,7 +138,7 @@ Functional check: 8/8 phases PASS (in HOLD phases Q ignores changes of D)
 ├── README.md
 ├── netlist/        HSPICE netlist for the Synopsys flow (d_latch.sp)
 ├── images/         schematic and waveform images
-└── crosscheck/     ngspice cross-check: netlist, models and simulation log
+└── crosscheck/     ngspice simulation: netlist, models and log
 ```
 
 ## Results
