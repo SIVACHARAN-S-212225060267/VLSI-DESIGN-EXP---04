@@ -1,6 +1,6 @@
 # Ex No: 04 - Design and Implementation of D Latch using Synopsys EDA Tools
 
-**Name:** Sivacharan S  |  **Register No.:** 212225060267  |  **Course:** VLSI Design
+**Name:** Sivacharan S  |  **Register No.:** 212225060267  |  **Course:** 19EC410 - VLSI Design
 
 ## Aim
 To design, implement, and analyze a D Latch using Synopsys EDA tools, ensuring accurate sequential logic operation through waveform analysis and performance verification.
