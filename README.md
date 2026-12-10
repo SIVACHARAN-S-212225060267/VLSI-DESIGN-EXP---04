@@ -97,6 +97,11 @@ Digital waveform (1 ns per character, ▔ = 1, ▁ = 0)
    Q ▁▁▁▔▔▔▁▁▁▁▁▁▁▁▁▁▁▁▁▁▔▔▔▔▁▁▔▔▔▔▔▔▔▔▔▔▔▔▔▔▁▁▁▁▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
 ```
 
+### Simulated waveform
+![Simulated waveform](images/waveform.png)
+
+*Generated from the simulation data in this repository (`simulation_output.txt`, ngspice).*
+
 ## Results
 1. The D latch was designed using Synopsys EDA tools.
 2. Q follows D while CLK = 1 and keeps its value while CLK = 0, even though D changes during the hold phases (8/8 phase checks PASS).
