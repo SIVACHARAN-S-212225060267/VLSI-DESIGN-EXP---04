@@ -1,0 +1,21 @@
+Ex 04 - D Latch (transparent while CLK = 1)
+Simulator: ngspice-42 (generic 180 nm Level-1 models, VDD=1.8 V)
+
+Phase checks at 9.5 ns into each 10 ns half-cycle (end of transparent / end of hold phase)
+  t(ns) | CLK | D | Q(V)  | Q | expected Q | mode        | result
+  ----------------------------------------------------------------------
+    9.5 |   1 | 0 | 0.000 | 0 |          0 | transparent | PASS
+   19.5 |   0 | 1 | 0.000 | 0 |          0 | hold        | PASS
+   29.5 |   1 | 1 | 1.800 | 1 |          1 | transparent | PASS
+   39.5 |   0 | 0 | 1.800 | 1 |          1 | hold        | PASS
+   49.5 |   1 | 1 | 1.800 | 1 |          1 | transparent | PASS
+   59.5 |   0 | 0 | 1.800 | 1 |          1 | hold        | PASS
+   69.5 |   1 | 0 | 0.000 | 0 |          0 | transparent | PASS
+   79.5 |   0 | 1 | 0.000 | 0 |          0 | hold        | PASS
+
+Functional check: 8/8 phases PASS (in HOLD phases Q ignores changes of D)
+
+Digital waveform (1 ns per character, ▔ = 1, ▁ = 0)
+ CLK ▔▔▔▔▔▔▔▔▔▔▁▁▁▁▁▁▁▁▁▁▔▔▔▔▔▔▔▔▔▔▁▁▁▁▁▁▁▁▁▁▔▔▔▔▔▔▔▔▔▔▁▁▁▁▁▁▁▁▁▁▔▔▔▔▔▔▔▔▔▔▁▁▁▁▁▁▁▁▁▁
+   D ▁▁▁▔▔▔▁▁▁▁▁▁▔▔▔▔▔▔▔▔▔▔▔▔▁▁▔▔▔▔▔▔▔▔▔▔▁▁▁▁▁▁▁▁▔▔▔▔▔▔▔▔▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▔▔▔▔▔▔▔▔
+   Q ▁▁▁▔▔▔▁▁▁▁▁▁▁▁▁▁▁▁▁▁▔▔▔▔▁▁▔▔▔▔▔▔▔▔▔▔▔▔▔▔▁▁▁▁▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
