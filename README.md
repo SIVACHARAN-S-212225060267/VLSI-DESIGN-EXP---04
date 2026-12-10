@@ -1,78 +1,118 @@
-# VLSI-DESIGN-EXP-04
+# Ex No: 04 - Design and Implementation of D Latch using Synopsys EDA Tools
 
-# Ex No: 04 - Design and Implementation of a D Latch using Synopsys EDA Tools
-
-**Name:** Sivacharan S &nbsp;|&nbsp; **Reg. No:** 212225060267 &nbsp;|&nbsp; **Course:** VLSI Design Laboratory (B.E. ECE, Saveetha Engineering College)
+**Name:** Sivacharan S  |  **Register No.:** 212225060267  |  **Course:** VLSI Design
 
 ## Aim
-To design, implement and analyse a level-sensitive D latch using Synopsys EDA tools and verify its sequential behaviour (transparent when CLK = 1, hold when CLK = 0) through waveform analysis.
+To design, implement, and analyze a D Latch using Synopsys EDA tools, ensuring accurate sequential logic operation through waveform analysis and performance verification.
 
 ## Tools Required
 
 ### Synopsys EDA Suite
-- Synopsys Custom Compiler – CMOS schematic design.
-- Synopsys PrimeWave Design Environment – simulation setup and waveform analysis.
-- Synopsys PrimeSim HSPICE / PrimeSim – circuit simulation.
+- Synopsys Custom Compiler – For CMOS schematic design.
+- Synopsys PrimeWave Design Environment – For simulation setup and waveform analysis.
+- Synopsys PrimeSim HSPICE / PrimeSim – For circuit simulation and analysis.
 
 ### Process Design Kit (PDK)
-- CMOS technology library (e.g. 180 nm / 45 nm node).
+- CMOS technology library (e.g., 180nm, 45nm node)
 
 ### Computer System
-- Minimum **4 GB RAM**, multi-core processor, Linux OS compatible with the Synopsys tools.
-
-### Cross-check used for the results in this repository
-- `ngspice-42` with the generic 180 nm Level-1 models in `models.inc` (VDD = 1.8 V). The netlist is plain SPICE, so it can be run unchanged in PrimeSim HSPICE after pointing `.include` to the PDK models.
-
-## Circuit description
-| Block | Description |
-|---|---|
-| Input TG (Mn1/Mp1) | ON when CLK = 1, passes D to node X |
-| Inverter 1 (Mp2/Mn2) | X → NQ |
-| Inverter 2 (Mp3/Mn3) | NQ → Q |
-| Feedback TG (Mn4/Mp4) | ON when CLK = 0, connects Q back to X (holds the value) |
-| Clock inverter (Mpc/Mnc) | generates CLKB |
-
-## Truth table
-| CLK | D | Q (next) | Mode |
-|---|---|---|---|
-| 1 | 0 | 0 | transparent |
-| 1 | 1 | 1 | transparent |
-| 0 | X | Q (hold) | latched |
+- Minimum **4GB RAM** and a **multi-core processor**
+- Linux-based operating system compatible with the installed Synopsys tools.
 
 ## Procedure
-
-### 1. Launch Synopsys Custom Compiler
+### 1. Launch Synopsys Custom Compiler Environment
 1. Open Synopsys Custom Compiler and set up the working library.
-2. Create a new design library and attach the CMOS technology PDK.
-3. Create a new schematic cell view for the design.
+2. Create a new design library and associate it with the appropriate CMOS technology PDK.
+3. Create a new schematic cell view for the CMOS circuit design.
 
-### 2. Schematic design
-1. Build the clock inverter to generate `CLKB`.
-2. Place the input transmission gate (NMOS gate = CLK, PMOS gate = CLKB) between `D` and node `X`.
-3. Connect two inverters in series from `X` to `Q`.
-4. Place the feedback transmission gate (NMOS gate = CLKB, PMOS gate = CLK) from `Q` back to `X`.
-5. Add VDC, VPULSE (CLK, period 20 ns), a VPWL source for D and small capacitors on `X` and `Q`.
+### 2. Schematic Design
+1. Select the required NMOS and PMOS transistors from the technology library based on the given Boolean expression.
+2. Connect the NMOS and PMOS transistors appropriately to implement the required pull-down and pull-up networks.
+3. Connect the transistor gate terminals to the corresponding input signals.
+4. Connect the supply terminals to VDD and GND, ensuring that the bulk terminals are connected to the appropriate supply potentials.
+5. Connect DC voltage sources (VDC) to provide the required supply voltage and pulse voltage sources (VPULSE) to apply the input signals.
+6. Connect the output terminal to the common node of the pull-up and pull-down networks.
+7. Save the schematic and perform Check and Save to verify the circuit connectivity.
 
 ### 3. Simulation
-1. Check and save the schematic; verify the electrical connections.
-2. Create a testbench (VDC supply + VPULSE sources, load capacitor on the output).
-3. Launch PrimeWave Design Environment and select PrimeSim HSPICE.
-4. Configure **transient analysis** (stop time, rise/fall time, pulse width and period as in the netlist).
-5. Run the simulation and view the waveforms.
+1. Check the schematic for errors and verify the electrical connections.
+2. Create a testbench for the CMOS design.
+3. Launch Synopsys PrimeWave Design Environment.
+4. Select the appropriate simulator, such as PrimeSim HSPICE.
+5. Configure transient analysis to study the time-domain response.
+6. Set the simulation parameters, including supply voltage, input pulse period, rise time, fall time, and simulation stop time.
+7. Run the simulation and verify the simulation results.
 
-### 4. Command used for the cross-check
+### 4. Waveform Analysis
+1. Observe the input and output voltage waveforms using the PrimeWave waveform viewer.
+2. Verify the circuit operation by comparing the output with the expected truth table.
+
+## Circuit Diagram
+### 1. Transistor-level schematic
+![Schematic](images/schematic.png)
+
+### 2. Transient simulation setup
+```spice
+.option post
+.tran 10p 80n
+.probe v(clk) v(d) v(q) v(qb)
 ```
-ngspice -b -o sim.log dlatch.sp
+
+## Truth Table
+| CLK | D | Q (next) | Operation |
+|:---:|:---:|:---:|:---|
+| 0 | X | Q (previous) | Hold |
+| 1 | 0 | 0 | Reset (transparent) |
+| 1 | 1 | 1 | Set (transparent) |
+
+## HSPICE Netlist (equivalent of the schematic)
+Also available as [`netlist/d_latch.sp`](netlist/d_latch.sp). The generic level-1 models let it run standalone; in the lab, replace them with the PDK `.lib` include.
+
+```spice
+* Ex 04 - Positive-level CMOS D latch (transmission-gate type)
+* CLK = 1 : transparent (Q follows D)   CLK = 0 : hold
+.option post
+.param supply=1.8
+* generic 180 nm level-1 models (replace with the PDK .lib include in the lab)
+.model nmos1 nmos level=1 vto=0.45  kp=170u lambda=0.05 gamma=0.4 phi=0.8
+.model pmos1 pmos level=1 vto=-0.45 kp=60u  lambda=0.05 gamma=0.4 phi=0.8
+
+vdd  vdd 0 'supply'
+vclk clk 0 pulse(0 'supply' 5n 100p 100p 10n 20n)
+vd   d   0 pulse(0 'supply' 3n 100p 100p 13n 30n)
+
+* clock inverter
+mpc clkb clk vdd vdd pmos1 w=2u l=0.18u
+mnc clkb clk 0   0   nmos1 w=1u l=0.18u
+
+* input transmission gate (on when CLK = 1)
+mnt1 d clk  x 0   nmos1 w=1u l=0.18u
+mpt1 d clkb x vdd pmos1 w=2u l=0.18u
+
+* storage inverters
+mp1 qb x  vdd vdd pmos1 w=2u l=0.18u
+mn1 qb x  0   0   nmos1 w=1u l=0.18u
+mp2 q  qb vdd vdd pmos1 w=2u l=0.18u
+mn2 q  qb 0   0   nmos1 w=1u l=0.18u
+
+* feedback transmission gate (on when CLK = 0)
+mnt2 q clkb x 0   nmos1 w=1u l=0.18u
+mpt2 q clk  x vdd pmos1 w=2u l=0.18u
+cl   q 0 10f
+
+.tran 10p 80n
+.probe v(clk) v(d) v(q) v(qb)
+.end
 ```
 
-## Files
-| File | Description |
-|---|---|
-| `dlatch.sp` | SPICE netlist / testbench of the circuit |
-| `models.inc` | generic 180 nm MOS models |
-| `simulation_output.txt` | simulation report (same as below) |
+## Output
+### 1. Transient Analysis Output
+![Simulated waveform](images/waveform.png)
 
-## Output (transient analysis)
+*Simulated waveform of this circuit. It was produced by an ngspice cross-check run (netlist, models and full log in [`crosscheck/`](crosscheck/)); the cross-check uses its own device sizes, so absolute delays differ slightly from the HSPICE netlist above, while the logic behaviour is identical.*
+
+<details><summary>Simulation log (functional check)</summary>
+
 ```
 Ex 04 - D Latch (transparent while CLK = 1)
 Simulator: ngspice-42 (generic 180 nm Level-1 models, VDD=1.8 V)
@@ -90,18 +130,19 @@ Phase checks at 9.5 ns into each 10 ns half-cycle (end of transparent / end of h
    79.5 |   0 | 1 | 0.000 | 0 |          0 | hold        | PASS
 
 Functional check: 8/8 phases PASS (in HOLD phases Q ignores changes of D)
+```
+</details>
 
-Digital waveform (1 ns per character, ▔ = 1, ▁ = 0)
- CLK ▔▔▔▔▔▔▔▔▔▔▁▁▁▁▁▁▁▁▁▁▔▔▔▔▔▔▔▔▔▔▁▁▁▁▁▁▁▁▁▁▔▔▔▔▔▔▔▔▔▔▁▁▁▁▁▁▁▁▁▁▔▔▔▔▔▔▔▔▔▔▁▁▁▁▁▁▁▁▁▁
-   D ▁▁▁▔▔▔▁▁▁▁▁▁▔▔▔▔▔▔▔▔▔▔▔▔▁▁▔▔▔▔▔▔▔▔▔▔▁▁▁▁▁▁▁▁▔▔▔▔▔▔▔▔▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▔▔▔▔▔▔▔▔
-   Q ▁▁▁▔▔▔▁▁▁▁▁▁▁▁▁▁▁▁▁▁▔▔▔▔▁▁▔▔▔▔▔▔▔▔▔▔▔▔▔▔▁▁▁▁▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+## Repository Structure
+```
+.
+├── README.md
+├── netlist/        HSPICE netlist for the Synopsys flow (d_latch.sp)
+├── images/         schematic and waveform images
+└── crosscheck/     ngspice cross-check: netlist, models and simulation log
 ```
 
-### Simulated waveform
-![Simulated waveform](images/waveform.png)
-
-*Generated from the simulation data in this repository (`simulation_output.txt`, ngspice).*
-
 ## Results
-1. The D latch was designed using Synopsys EDA tools.
-2. Q follows D while CLK = 1 and keeps its value while CLK = 0, even though D changes during the hold phases (8/8 phase checks PASS).
+1. Successfully designed the D Latch using Synopsys EDA tools.
+2. The simulation results verified the correct sequential logic behaviour: the Q output follows the D input while the clock is high and holds its value while the clock is low.
+3. The waveform analysis demonstrated the expected timing behaviour of the D Latch circuit.
